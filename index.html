@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dynasty">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K. Lakshmi Narasimha Reddy #01 | Basketball Portfolio</title>
+  <meta name="description" content="Basketball-themed personal portfolio for K. Lakshmi Narasimha Reddy — Python, Java, SQL, Data Visualization & AI/ML." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle Court Lines Background Overlay -->
+  <div class="court-bg" aria-hidden="true">
+    <svg class="court-bg-svg" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice">
+      <circle cx="720" cy="450" r="140" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 8" />
+      <circle cx="720" cy="450" r="46" stroke="currentColor" stroke-width="1.5" />
+      <line x1="720" y1="0" x2="720" y2="900" stroke="currentColor" stroke-width="1.5" />
+      <path d="M0 150 H210 C390 150 470 280 470 450 C470 620 390 750 210 750 H0" stroke="currentColor" stroke-width="1.5" />
+      <path d="M1440 150 H1230 C1050 150 970 280 970 450 C970 620 1050 750 1230 750 H1440" stroke="currentColor" stroke-width="1.5" />
+    </svg>
+  </div>
+
+  <!-- Top Arena Scoreboard Navigation -->
+  <header class="scoreboard-nav" id="top">
+    <div class="nav-inner">
+      <a href="#top" class="brand" aria-label="Home">
+        <span class="brand-ball" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+            <circle cx="16" cy="16" r="14" fill="var(--accent)" stroke="#0E1116" stroke-width="2" />
+            <path d="M16 2V30M2 16H30" stroke="#0E1116" stroke-width="1.8" />
+            <path d="M6.5 5.5C11.5 10.5 11.5 21.5 6.5 26.5M25.5 5.5C20.5 10.5 20.5 21.5 25.5 26.5" stroke="#0E1116" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name" id="nav-name">NARASIMHA REDDY</span>
+          <span class="brand-num" id="nav-jersey">#01</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
+        <a href="#roster">Roster</a>
+        <a href="#scouting">Skills</a>
+        <a href="#highlights">Works</a>
+        <a href="#trophies">Achievements</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="shot-clock" title="Current Availability">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span class="clock-label">24s</span>
+          <span class="clock-status" id="nav-status">OPEN</span>
+        </div>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch portfolio theme (Dynasty, Arena, Hardwood)" title="Switch Theme (Dynasty / Arena / Hardwood)">
+          <span class="theme-icon" id="theme-icon">★</span>
+        </button>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO: Starting Lineup & Player Trading Card -->
+    <section class="hero section" id="roster">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-row">
+            <span class="jersey-pill" id="hero-position">CS UNDERGRAD // PYTHON, JAVA &amp; AI/ML</span>
+            <span class="location-pill" id="hero-location">Anantapur, AP</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="title-sub">STARTING LINEUP</span>
+            <span class="title-main" id="hero-name">K. LAKSHMI NARASIMHA REDDY</span>
+          </h1>
+
+          <p class="hero-tagline" id="hero-tagline"></p>
+          <p class="hero-bio" id="hero-bio"></p>
+
+          <div class="hero-cta">
+            <a href="#highlights" class="btn btn-primary">
+              <span>Watch Highlight Reel</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="#scouting" class="btn btn-ghost">Scouting Report</a>
+          </div>
+        </div>
+
+        <!-- Player Trading Card / Box Score Summary -->
+        <aside class="player-card" aria-label="Player Trading Card">
+          <div class="card-top-bar">
+            <span class="card-badge" id="card-team-tag">SEEKING INTERNSHIP</span>
+            <span class="card-jersey-big" id="card-jersey">#01</span>
+          </div>
+
+          <div class="card-avatar-zone">
+            <div class="court-key-ring" aria-hidden="true"></div>
+            <div class="avatar-frame" id="avatar-frame">
+              <span class="avatar-initials" id="avatar-initials">NR</span>
+            </div>
+            <div class="roster-pill">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span id="card-status-badge">OPEN TO INTERNSHIPS</span>
+            </div>
+          </div>
+
+          <div class="card-stats-grid" id="career-stats-grid">
+            <!-- Populated by script.js -->
+          </div>
+        </aside>
+      </div>
+
+      <!-- Draft History / Education -->
+      <div class="container draft-history">
+        <div class="draft-header">
+          <span class="mono-label">DRAFT HISTORY // EDUCATION</span>
+        </div>
+        <div class="education-grid" id="education-grid">
+          <!-- Populated by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS: Scouting Report & Interactive Court Shot Chart -->
+    <section class="section section-alt" id="scouting">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">01 // SCOUTING REPORT</span>
+            <h2 class="section-title">SKILLS &amp; SHOT CHART</h2>
+          </div>
+          <p class="section-desc">
+            Select any zone on the half-court diagram to inspect skill ratings, specialties, and court coverage.
+          </p>
+        </div>
+
+        <div class="scouting-layout">
+          <!-- Interactive Half-Court SVG -->
+          <div class="court-panel">
+            <div class="court-panel-header">
+              <span class="mono-label">INTERACTIVE HALF-COURT</span>
+              <span class="zone-ovr-pill" id="active-zone-ovr">94 OVR</span>
+            </div>
+
+            <svg class="shot-chart-svg" viewBox="0 0 500 440" role="img" aria-label="Interactive basketball half-court shot chart">
+              <!-- Hardwood floor -->
+              <rect x="10" y="10" width="480" height="420" rx="14" class="court-floor" />
+              <!-- Outer boundary -->
+              <rect x="24" y="24" width="452" height="392" rx="8" class="court-line" />
+
+              <!-- Zone: Coach's Clipboard / Top of Key -->
+              <g class="court-zone" data-zone="coach" tabindex="0" role="button" aria-label="CS Core and Coursework zone">
+                <rect x="24" y="328" width="452" height="88" class="zone-hit" />
+                <path d="M185 416 A65 65 0 0 1 315 416" class="court-line-accent" />
+                <text x="250" y="378" text-anchor="middle" class="zone-svg-label">PLAYBOOK // CS CORE</text>
+              </g>
+
+              <!-- Zone: Three-Point Arc (Languages) -->
+              <g class="court-zone is-active" data-zone="three-point" tabindex="0" role="button" aria-label="Three-Point Arc Programming Languages zone">
+                <path d="M56 24 V170 C56 290 140 348 250 348 C360 348 444 290 444 170 V24 Z" class="zone-hit" />
+                <path d="M56 24 V170 C56 290 140 348 250 348 C360 348 444 290 444 170 V24" class="court-arc" />
+                <text x="110" y="255" text-anchor="middle" class="zone-svg-label">3PT ARC</text>
+                <text x="390" y="255" text-anchor="middle" class="zone-svg-label">LANGUAGES</text>
+              </g>
+
+              <!-- Zone: Mid-Range (Developer Tools) -->
+              <g class="court-zone" data-zone="mid-range" tabindex="0" role="button" aria-label="Mid-Range Developer Tools zone">
+                <path d="M96 24 V162 C96 244 162 296 250 296 C338 296 404 244 404 162 V24 H322 V202 H178 V24 Z" class="zone-hit" />
+                <text x="136" y="135" text-anchor="middle" class="zone-svg-label">DEV</text>
+                <text x="364" y="135" text-anchor="middle" class="zone-svg-label">TOOLS</text>
+              </g>
+
+              <!-- Zone: The Paint (Data & Databases) -->
+              <g class="court-zone" data-zone="paint" tabindex="0" role="button" aria-label="The Paint Data and Databases zone">
+                <rect x="178" y="24" width="144" height="178" class="zone-hit paint-fill" />
+                <circle cx="250" cy="202" r="54" class="court-line" />
+                <text x="250" y="138" text-anchor="middle" class="zone-svg-label">DATA &amp; DB</text>
+              </g>
+
+              <!-- Backboard & Rim (non-interactive) -->
+              <line x1="218" y1="44" x2="282" y2="44" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round" />
+              <circle cx="250" cy="58" r="10" fill="none" stroke="var(--accent)" stroke-width="3.5" />
+            </svg>
+
+            <div class="zone-tabs" id="zone-tabs" role="tablist" aria-label="Skill Zones">
+              <!-- Populated by script.js -->
+            </div>
+          </div>
+
+          <!-- Skill Breakdown Panel -->
+          <div class="skills-detail-panel">
+            <div class="skills-detail-header">
+              <h3 id="active-zone-title">3-Point Arc — Frontend &amp; UI Craft</h3>
+              <p id="active-zone-summary"></p>
+            </div>
+
+            <div class="skills-bars" id="skills-bars">
+              <!-- Populated by script.js -->
+            </div>
+
+            <div class="scouting-footer">
+              <span class="mono-label">SCOUT'S NOTE:</span>
+              <span>Click any court region or tab to switch zone breakdowns.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKS: Highlight Reel & Box Score Modal -->
+    <section class="section" id="highlights">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">02 // HIGHLIGHT REEL</span>
+            <h2 class="section-title">FEATURED WORKS</h2>
+          </div>
+          <div class="filter-bar" id="work-filters" role="group" aria-label="Filter projects by category">
+            <!-- Populated by script.js -->
+          </div>
+        </div>
+
+        <div class="works-grid" id="works-grid">
+          <!-- Populated by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENTS: Trophy Case & Championship Banners -->
+    <section class="section section-alt" id="trophies">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">03 // RAFTERS &amp; TROPHY CASE</span>
+            <h2 class="section-title">ACHIEVEMENTS &amp; HONORS</h2>
+          </div>
+          <p class="section-desc">
+            Championships, MVP recognitions, certifications, and milestones hung in the arena rafters.
+          </p>
+        </div>
+
+        <div class="banners-grid" id="achievements-grid">
+          <!-- Populated by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT: Post-Game Presser / Free Agency -->
+    <section class="section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <span class="section-kicker">04 // POST-GAME PRESSER</span>
+          <h2 class="section-title">LET'S RUN THE NEXT PLAY</h2>
+          <p class="contact-lead">
+            Looking for a Computer Science intern skilled in Python, Java, SQL, data visualization, and AI/ML? Reach out anytime—let's build impactful projects together.
+          </p>
+
+          <div class="contact-card">
+            <div class="contact-email-row">
+              <div>
+                <span class="mono-label">DIRECT LINE · <span id="contact-phone">+91 9392483765</span></span>
+                <div class="contact-email" id="contact-email">reddynarasimha393@gmail.com</div>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="copy-email-btn">Copy Email</button>
+            </div>
+
+            <div class="socials-list" id="socials-list">
+              <!-- Populated by script.js -->
+            </div>
+          </div>
+        </div>
+
+        <form class="presser-form" id="contact-form">
+          <div class="form-header">
+            <span class="mono-label">SCOUTING INQUIRY</span>
+            <span class="form-badge">AVG RESPONSE &lt; 24H</span>
+          </div>
+
+          <label class="field">
+            <span>Your Name / Scout</span>
+            <input type="text" name="name" placeholder="Coach Carter" required />
+          </label>
+
+          <label class="field">
+            <span>Email Address</span>
+            <input type="email" name="email" placeholder="coach@team.com" required />
+          </label>
+
+          <label class="field">
+            <span>Play Type</span>
+            <select name="topic">
+              <option value="Internship Opportunity">Internship Opportunity</option>
+              <option value="Project Collaboration">Project / Hackathon Collaboration</option>
+              <option value="AI/ML or Data Build">Python / AI/ML / Data Project</option>
+              <option value="Just Saying Hello">Just Saying Hello</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Game Plan / Message</span>
+            <textarea name="message" rows="4" placeholder="Tell me about the project, timeline, or role..." required></textarea>
+          </label>
+
+          <button type="submit" class="btn btn-primary btn-full">Send Playbook Message →</button>
+          <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="arena-footer">
+    <div class="container footer-inner">
+      <span id="footer-copy">© 2026 K. LAKSHMI NARASIMHA REDDY #01 · ANANTAPUR, AP</span>
+      <a href="#top" class="back-top">Back to Tip-Off ↑</a>
+    </div>
+  </footer>
+
+  <!-- Project Box Score Modal -->
+  <div class="modal-backdrop" id="work-modal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" type="button" aria-label="Close box score">✕</button>
+      <div class="modal-meta">
+        <span class="quarter-pill" id="modal-quarter">Q4 CLUTCH</span>
+        <span class="mono-label" id="modal-season">2026 SEASON</span>
+      </div>
+      <h3 class="modal-title" id="modal-title"></h3>
+      <p class="modal-role" id="modal-role"></p>
+      <p class="modal-summary" id="modal-summary"></p>
+
+      <div class="modal-metrics" id="modal-metrics"></div>
+
+      <div class="modal-details-grid">
+        <div class="modal-detail-box">
+          <h4>THE MATCHUP (CHALLENGE)</h4>
+          <p id="modal-challenge"></p>
+        </div>
+        <div class="modal-detail-box">
+          <h4>THE GAME PLAN (SOLUTION)</h4>
+          <p id="modal-solution"></p>
+        </div>
+      </div>
+
+      <div class="modal-stack" id="modal-stack"></div>
+
+      <div class="modal-actions" id="modal-actions"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
