@@ -165,7 +165,7 @@ window.PORTFOLIO_DATA = {
       solution: "Solving curated Easy and Medium problems regularly on LeetCode (7 MySQL and 3 Java solutions completed across 6 active days).",
       metrics: ["10 Problems Solved", "7 MySQL · 3 Java", "4-Day Max Streak"],
       liveUrl: "https://leetcode.com/u/Narasimhareddy393",
-      repoUrl: "https://github.com/reddynarasimha393-an"
+      repoUrl: "https://github.com/reddynarasimha393-an/leetcode-solutions"
     }
   ],
 
