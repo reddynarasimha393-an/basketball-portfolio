@@ -134,7 +134,12 @@
     });
 
     // Update detail panel
-    $("#active-zone-ovr").textContent = zone.fgPct;
+    const ovrBadge = $("#active-zone-ovr");
+    ovrBadge.textContent = zone.fgPct;
+    ovrBadge.classList.remove("is-pop");
+    void ovrBadge.offsetWidth;
+    ovrBadge.classList.add("is-pop");
+    setTimeout(() => ovrBadge.classList.remove("is-pop"), 240);
     $("#active-zone-title").textContent = zone.name;
     $("#active-zone-summary").textContent = zone.summary;
 
@@ -193,6 +198,7 @@
         activeCategory = cat;
         $$(".filter-btn", bar).forEach((b) => b.classList.toggle("is-active", b.textContent === cat));
         renderWorks();
+        observeRevealTargets();
       });
       bar.appendChild(btn);
     });
@@ -400,6 +406,90 @@
     });
   }
 
+  // 6. Scroll Reveal, Career Stat Count-Up & Trading Card 3D Tilt
+  let revealObserver = null;
+
+  function observeRevealTargets() {
+    const targets = $$(
+      ".section-header, .edu-card, .court-panel, .skills-detail-panel, .work-card, .banner-card, .contact-card, .presser-form"
+    );
+    if (!targets.length) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+      targets.forEach((node) => node.classList.add("reveal-item", "is-visible"));
+      return;
+    }
+
+    document.documentElement.classList.add("reveal-ready");
+    if (!revealObserver) {
+      revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+      );
+    }
+
+    targets.forEach((node, idx) => {
+      if (!node.classList.contains("reveal-item")) {
+        node.classList.add("reveal-item");
+        node.style.setProperty("--reveal-delay", `${(idx % 4) * 70}ms`);
+        revealObserver.observe(node);
+      }
+    });
+  }
+
+  function animateCareerStats() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    $$(".stat-val").forEach((elNode) => {
+      const raw = elNode.textContent.trim();
+      const match = raw.match(/^(\d+(?:\.\d+)?)(.*)$/);
+      if (!match) return;
+      const target = parseFloat(match[1]);
+      const suffix = match[2] || "";
+      const decimals = (match[1].split(".")[1] || "").length;
+      const duration = 850;
+      const start = performance.now();
+
+      function tick(now) {
+        const progress = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = target * eased;
+        elNode.textContent = `${decimals > 0 ? current.toFixed(decimals) : Math.round(current)}${suffix}`;
+        if (progress < 1) {
+          requestAnimationFrame(tick);
+        } else {
+          elNode.textContent = raw;
+        }
+      }
+      requestAnimationFrame(tick);
+    });
+  }
+
+  function initCardTilt() {
+    const card = $(".player-card");
+    if (!card || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    card.addEventListener("mousemove", (e) => {
+      if (window.innerWidth < 960) return;
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.classList.add("is-tilting");
+      card.style.transform = `perspective(900px) rotateX(${(-y * 7).toFixed(2)}deg) rotateY(${(x * 7).toFixed(2)}deg) translateY(-4px)`;
+    });
+
+    card.addEventListener("mouseleave", () => {
+      card.classList.remove("is-tilting");
+      card.style.transform = "";
+    });
+  }
+
   // Initialize
   renderPlayer();
   renderZoneTabs();
@@ -410,4 +500,7 @@
   renderAchievements();
   initTheme();
   initControls();
+  observeRevealTargets();
+  animateCareerStats();
+  initCardTilt();
 })();
