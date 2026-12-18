@@ -20,9 +20,9 @@ window.PORTFOLIO_DATA = {
     resumeUrl: "#contact",
     socials: [
       { label: "GitHub", url: "https://github.com/reddynarasimha393-an", handle: "@reddynarasimha393-an" },
+      { label: "LeetCode", url: "https://leetcode.com/u/Narasimhareddy393", handle: "@Narasimhareddy393" },
       { label: "Email", url: "mailto:reddynarasimha393@gmail.com", handle: "reddynarasimha393@gmail.com" },
-      { label: "Phone", url: "tel:+919392483765", handle: "+91 9392483765" },
-      { label: "Location", url: "#contact", handle: "Anantapur, Andhra Pradesh" }
+      { label: "Phone", url: "tel:+919392483765", handle: "+91 9392483765" }
     ],
     // Four headline stats on the Player Trading Card
     careerStats: [
@@ -149,6 +149,22 @@ window.PORTFOLIO_DATA = {
       solution: "Applied structured algorithmic thinking, GitHub collaboration, and rapid iteration to deliver a cohesive team submission.",
       metrics: ["Codex 3.0 Participant", "Team Collaboration", "Rapid Execution"],
       liveUrl: "https://github.com/reddynarasimha393-an",
+      repoUrl: "https://github.com/reddynarasimha393-an"
+    },
+    {
+      id: "leetcode-dsa-sql",
+      title: "LeetCode DSA & SQL Practice",
+      category: "DSA & SQL",
+      season: "ONGOING",
+      quarterTag: "DAILY DRILLS",
+      summary: "Consistent problem-solving practice on LeetCode focusing on MySQL database queries and Core Java algorithmic problems.",
+      impact: "10 Solved (9 Easy · 1 Medium) · 4-Day Max Streak",
+      stack: ["MySQL", "Core Java", "SQL Queries", "DSA"],
+      role: "Problem Solver (@Narasimhareddy393)",
+      challenge: "Building speed and accuracy on SQL joins/aggregations and Core Java data structure problems for technical interviews.",
+      solution: "Solving curated Easy and Medium problems regularly on LeetCode (7 MySQL and 3 Java solutions completed across 6 active days).",
+      metrics: ["10 Problems Solved", "7 MySQL · 3 Java", "4-Day Max Streak"],
+      liveUrl: "https://leetcode.com/u/Narasimhareddy393",
       repoUrl: "https://github.com/reddynarasimha393-an"
     }
   ],
