@@ -1247,6 +1247,10 @@ body {
   transition: border-color 0.2s ease;
 }
 
+.social-link:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 .social-link:hover {
   border-color: var(--accent);
 }
@@ -1259,6 +1263,7 @@ body {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   color: var(--text-muted);
+  overflow-wrap: anywhere;
 }
 
 .presser-form {

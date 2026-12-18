@@ -20,6 +20,7 @@ window.PORTFOLIO_DATA = {
     resumeUrl: "#contact",
     socials: [
       { label: "GitHub", url: "https://github.com/reddynarasimha393-an", handle: "@reddynarasimha393-an" },
+      { label: "LinkedIn", url: "https://www.linkedin.com/in/kalluru-lakshmi-narasimha-reddy-251279335/", handle: "in/kalluru-lakshmi-narasimha-reddy" },
       { label: "LeetCode", url: "https://leetcode.com/u/Narasimhareddy393", handle: "@Narasimhareddy393" },
       { label: "Email", url: "mailto:reddynarasimha393@gmail.com", handle: "reddynarasimha393@gmail.com" },
       { label: "Phone", url: "tel:+919392483765", handle: "+91 9392483765" }
