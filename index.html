@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <!-- Subtle Court Lines Background Overlay -->
@@ -20,6 +20,13 @@
       <path d="M0 150 H210 C390 150 470 280 470 450 C470 620 390 750 210 750 H0" stroke="currentColor" stroke-width="1.5" />
       <path d="M1440 150 H1230 C1050 150 970 280 970 450 C970 620 1050 750 1230 750 H1440" stroke="currentColor" stroke-width="1.5" />
     </svg>
+    <div class="floating-basketball" aria-hidden="true">
+      <svg class="floating-ball-svg" viewBox="0 0 64 64" width="68" height="68" fill="none">
+        <circle cx="32" cy="32" r="29" fill="var(--accent)" stroke="#0E1116" stroke-width="3" />
+        <path d="M32 3V61M3 32H61" stroke="#0E1116" stroke-width="2.6" />
+        <path d="M12.5 11.5C23 22 23 42 12.5 52.5M51.5 11.5C41 22 41 42 51.5 52.5" stroke="#0E1116" stroke-width="2.6" stroke-linecap="round" />
+      </svg>
+    </div>
   </div>
 
   <!-- Top Arena Scoreboard Navigation -->
@@ -183,7 +190,16 @@
 
               <!-- Backboard & Rim (non-interactive) -->
               <line x1="218" y1="44" x2="282" y2="44" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round" />
-              <circle cx="250" cy="58" r="10" fill="none" stroke="var(--accent)" stroke-width="3.5" />
+              <circle id="court-rim" cx="250" cy="58" r="10" fill="none" stroke="var(--accent)" stroke-width="3.5" />
+
+              <!-- Animated Shot Ball -->
+              <g id="court-shot-ball" class="court-shot-ball" transform="translate(250, 260)" aria-hidden="true">
+                <g id="court-shot-ball-spin">
+                  <circle cx="0" cy="0" r="11" fill="var(--accent)" stroke="#0E1116" stroke-width="2" />
+                  <path d="M0 -11V11M-11 0H11" stroke="#0E1116" stroke-width="1.4" />
+                  <path d="M-7.5 -7.5C-3 -3 -3 3 -7.5 7.5M7.5 -7.5C3 -3 3 3 7.5 7.5" stroke="#0E1116" stroke-width="1.4" stroke-linecap="round" />
+                </g>
+              </g>
             </svg>
 
             <div class="zone-tabs" id="zone-tabs" role="tablist" aria-label="Skill Zones">
@@ -350,7 +366,7 @@
     </div>
   </div>
 
-  <script src="data.js"></script>
-  <script src="script.js"></script>
+  <script src="data.js?v=3"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>

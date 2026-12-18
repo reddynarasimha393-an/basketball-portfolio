@@ -97,6 +97,56 @@
 
   // 2. Interactive Court Shot Chart & Skills
   let activeZoneId = data.courtZones[0]?.id || "three-point";
+  let shotAnimFrame = null;
+
+  const ZONE_ORIGINS = {
+    "three-point": { x: 112, y: 272 },
+    paint: { x: 250, y: 152 },
+    "mid-range": { x: 356, y: 162 },
+    coach: { x: 250, y: 374 }
+  };
+
+  function shootBallToRim(zoneId) {
+    const ball = $("#court-shot-ball");
+    const spin = $("#court-shot-ball-spin");
+    const rim = $("#court-rim");
+    if (!ball || !spin) return;
+
+    const from = ZONE_ORIGINS[zoneId] || { x: 250, y: 260 };
+    const to = { x: 250, y: 58 };
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      ball.setAttribute("transform", `translate(${from.x}, ${from.y})`);
+      return;
+    }
+
+    if (shotAnimFrame) cancelAnimationFrame(shotAnimFrame);
+    const duration = 680;
+    const start = performance.now();
+
+    function step(now) {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 2.4);
+      const x = from.x + (to.x - from.x) * eased;
+      const arcLift = Math.sin(t * Math.PI) * 55;
+      const scale = 1 + Math.sin(t * Math.PI) * 0.32 - eased * 0.14;
+      const y = from.y + (to.y - from.y) * eased - arcLift;
+
+      ball.setAttribute("transform", `translate(${x.toFixed(1)}, ${y.toFixed(1)}) scale(${scale.toFixed(2)})`);
+      spin.setAttribute("transform", `rotate(${(t * 420).toFixed(1)})`);
+
+      if (t < 1) {
+        shotAnimFrame = requestAnimationFrame(step);
+      } else {
+        if (rim) {
+          rim.classList.add("is-swish");
+          setTimeout(() => rim.classList.remove("is-swish"), 320);
+        }
+      }
+    }
+
+    shotAnimFrame = requestAnimationFrame(step);
+  }
 
   function renderZoneTabs() {
     const tabsContainer = $("#zone-tabs");
@@ -116,10 +166,11 @@
     });
   }
 
-  function selectZone(zoneId) {
+  function selectZone(zoneId, shouldShoot = true) {
     const zone = data.courtZones.find((z) => z.id === zoneId) || data.courtZones[0];
     if (!zone) return;
     activeZoneId = zone.id;
+    if (shouldShoot) shootBallToRim(zone.id);
 
     // Update SVG court highlights
     $$(".court-zone").forEach((g) => {
@@ -494,7 +545,7 @@
   renderPlayer();
   renderZoneTabs();
   bindCourtSvg();
-  selectZone(activeZoneId);
+  selectZone(activeZoneId, false);
   renderWorkFilters();
   renderWorks();
   renderAchievements();

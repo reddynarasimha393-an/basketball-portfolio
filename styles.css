@@ -1970,6 +1970,82 @@ body {
   animation: courtDashDrift 14s linear infinite;
 }
 
+/* Moving & Spinning Ambient Basketball */
+@keyframes ballRoam {
+  0% {
+    transform: translate3d(6vw, 76vh, 0) scale(0.95);
+  }
+  20% {
+    transform: translate3d(26vw, 24vh, 0) scale(1.06);
+  }
+  40% {
+    transform: translate3d(52vw, 72vh, 0) scale(0.92);
+  }
+  60% {
+    transform: translate3d(78vw, 20vh, 0) scale(1.08);
+  }
+  80% {
+    transform: translate3d(86vw, 68vh, 0) scale(0.96);
+  }
+  100% {
+    transform: translate3d(6vw, 76vh, 0) scale(0.95);
+  }
+}
+
+@keyframes ballSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes brandDribble {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  40% {
+    transform: translateY(-4px) rotate(12deg);
+  }
+  70% {
+    transform: translateY(1px) rotate(-6deg);
+  }
+}
+
+.floating-basketball {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.24;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.35));
+  animation: ballRoam 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+.floating-ball-svg {
+  display: block;
+  animation: ballSpin 4.5s linear infinite;
+}
+
+.brand-ball {
+  animation: brandDribble 2.8s ease-in-out infinite;
+}
+
+.court-shot-ball {
+  pointer-events: none;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.45));
+}
+
+#court-rim.is-swish {
+  stroke: var(--emerald);
+  stroke-width: 5.5;
+  transition: stroke 0.2s ease, stroke-width 0.2s ease;
+}
+
 .live-dot {
   animation: livePulse 2s ease-out infinite;
 }
